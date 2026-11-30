@@ -1,8 +1,49 @@
 const questions = [
-  ["Can you take an idea all the way to launch?", "Yes. We can help shape the scope, design the experience, build the product, and prepare its deployment. We agree on responsibilities and deliverables before work starts."],
-  ["Can you work with our existing code or team?", "Yes. We can review an existing product, join your engineering workflow, or take on a defined part of the roadmap. The first step is understanding the codebase and the support you need."],
-  ["Which technologies do you work with?", "Our core offering spans React, Next.js, Node.js, Flutter, Python, AI/ML, and cloud systems. We recommend the stack after understanding your requirements and constraints."],
-  ["How do pricing and timelines work?", "They depend on scope, integrations, complexity, and the delivery model. Share your goals and we will discuss a practical scope and estimate before you commit."],
-  ["Do you support the product after launch?", "Ongoing development and maintenance can be included in the engagement. We define the support scope, response expectations, and handover together."],
+  [
+    "Can you build the whole product?",
+    "Yes. We plan it, design it, build it, and prepare the launch. You see what is included before we start.",
+  ],
+  [
+    "Can you work on something we already have?",
+    "Yes. We can read the code you have, join your team, or take one part of the work.",
+  ],
+  [
+    "What do you build with?",
+    "Websites, mobile apps, cloud systems, and AI tools. We choose the tools after we understand the job.",
+  ],
+  [
+    "How much does it cost, and how long does it take?",
+    "It depends on what is included. Tell us the goal and we write the scope and a price before you decide.",
+  ],
+  [
+    "Will you stay after it is live?",
+    "Yes, if you want us to. We can fix problems, build the next feature, or hand it to your team.",
+  ],
 ];
-export function Faq(){return <section className="faq-section" id="faq"><div><p className="eyebrow">Before we begin</p><h2>Good questions.<br /><span>Clear answers.</span></h2><p>Still curious? <a href="#contact">Let’s talk about your project.</a></p></div><div>{questions.map(([question,answer])=><details key={question}><summary>{question}<span aria-hidden>+</span></summary><p>{answer}</p></details>)}</div></section>;}
+
+export function Faq() {
+  return (
+    <section className="faq-section reveal" id="faq">
+      <div className="rise">
+        <p className="eyebrow">Before you start</p>
+        <h2>
+          What people
+          <br />
+          ask us.
+        </h2>
+        <p>
+          Five short answers. If yours is different,{" "}
+          <a href="#contact">tell us about the project.</a>
+        </p>
+      </div>
+      <ul className="faq-list">
+        {questions.map(([question, answer], index) => (
+          <li key={question} className="rise" style={{ ["--i" as string]: index }}>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

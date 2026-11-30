@@ -45,8 +45,8 @@ export function ProcessTrack({ steps }: { steps: readonly (readonly string[])[] 
   });
 
   return (
-    <section className="studio" id="method" ref={section}>
-      <div className="studio-head">
+    <section className="studio reveal" id="method" ref={section}>
+      <div className="studio-head rise">
         <div>
           <p>Process</p>
           <p className="track-live" key={steps[active][0]}>

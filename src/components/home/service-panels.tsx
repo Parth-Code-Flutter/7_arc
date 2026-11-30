@@ -239,8 +239,8 @@ export function ServicePanels() {
   }, []);
 
   return (
-    <section className="svc-section" id="services">
-      <div className="svc-head">
+    <section className="svc-section reveal" id="services">
+      <div className="svc-head rise">
         <p>Bridging business and the software behind it</p>
         <h2>
           OUR <span>SERVICES</span>
@@ -248,14 +248,14 @@ export function ServicePanels() {
         <i />
         <span>Ten practices, from the first screen to the system that keeps it running.</span>
       </div>
-      <p className="svc-hint">
+      <p className="svc-hint rise" style={{ ["--i" as string]: 1 }}>
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <rect x="4" y="1.5" width="8" height="13" rx="4" />
           <line className="svc-wheel" x1="8" y1="4" x2="8" y2="6.5" />
         </svg>
         Hover a panel to explore
       </p>
-      <div className="svc-rows" ref={wrapRef}>
+      <div className="svc-rows rise" ref={wrapRef} style={{ ["--i" as string]: 2 }}>
         {rows.map((row, rowIndex) => (
           <div
             key={row[0].title}

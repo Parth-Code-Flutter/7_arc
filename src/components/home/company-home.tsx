@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Faq } from "./faq";
 import { Inquiry } from "./inquiry";
 import { Opening } from "./opening";
@@ -61,15 +61,6 @@ const projects = [
 
 const filters = ["All", "Web", "Mobile", "AI", "Commerce"] as const;
 
-const industries = [
-  ["Retail", "Shops, catalogs, and the staff tools behind an order."],
-  ["Healthcare", "Clinics, bookings, and the desk that runs the day."],
-  ["Education", "Admissions, fees, and a login for parents or students."],
-  ["Logistics", "Routes, collections, and updates from the field."],
-  ["Manufacturing", "Shift boards, breakdowns, and a daily output view."],
-  ["Startups", "A first version that can go in front of real users."],
-];
-
 const reasons = [
   ["One team", "Design and engineering stay in the same conversation, from the brief to the release."],
   ["A scope you can follow", "We write down what is in, what is next, and what done looks like before we build."],
@@ -91,14 +82,44 @@ export function CompanyHome() {
     [filter],
   );
 
+  useEffect(() => {
+    const nodes = [...document.querySelectorAll<HTMLElement>(".reveal")];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      nodes.forEach((node) => node.classList.add("is-in"));
+      return;
+    }
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          watcher.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+    );
+    nodes.forEach((node) => {
+      const box = node.getBoundingClientRect();
+      const showing = box.top < window.innerHeight * 0.88 && box.bottom > 80;
+      if (showing) node.classList.add("is-in");
+      else watcher.observe(node);
+    });
+    document.documentElement.classList.add("motion");
+    return () => {
+      watcher.disconnect();
+      document.documentElement.classList.remove("motion");
+    };
+  }, []);
+
   return (
     <div className="company-home">
       <Opening />
 
       <ServicePanels />
 
-      <section className="agency-block agency-work" id="work">
-        <div className="agency-intro">
+      <section className="agency-block agency-work reveal" id="work">
+        <div className="agency-intro rise">
           <p>Selected systems</p>
           <h2>The kind of product we ship.</h2>
           <span>
@@ -106,7 +127,7 @@ export function CompanyHome() {
             ready to publish them.
           </span>
         </div>
-        <div className="agency-filters" role="group" aria-label="Filter work">
+        <div className="agency-filters rise" role="group" aria-label="Filter work">
           {filters.map((item) => (
             <button
               key={item}
@@ -119,8 +140,8 @@ export function CompanyHome() {
           ))}
         </div>
         <div className="agency-projects">
-          {visible.map((item) => (
-            <article key={item.name}>
+          {visible.map((item, index) => (
+            <article key={item.name} className="rise" style={{ ["--i" as string]: index + 2 }}>
               <div className={`agency-cover cover-${item.kind.toLowerCase()}`}>
                 <span>{item.industry}</span>
                 <strong>{item.name}</strong>
@@ -141,30 +162,14 @@ export function CompanyHome() {
         </div>
       </section>
 
-      <section className="studio" id="industries">
-        <div className="studio-head">
-          <p>Industries</p>
-          <h2>Where this kind of software shows up.</h2>
-        </div>
-        <ol className="ledger">
-          {industries.map(([title, text], index) => (
-            <li key={title}>
-              <span>0{index + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="studio">
-        <div className="studio-head">
+      <section className="studio reveal">
+        <div className="studio-head rise">
           <p>Why 7ARC</p>
           <h2>The whole build, in one place.</h2>
         </div>
         <ol className="spine">
           {reasons.map(([title, text], index) => (
-            <li key={title}>
+            <li key={title} className="rise" style={{ ["--i" as string]: index + 1 }}>
               <span>0{index + 1}</span>
               <div>
                 <h3>{title}</h3>
@@ -179,8 +184,8 @@ export function CompanyHome() {
 
       <Faq />
 
-      <section className="studio studio-contact" id="contact">
-        <div>
+      <section className="studio studio-contact reveal" id="contact">
+        <div className="rise">
           <p>Start a project</p>
           <h2>Tell us what you want built.</h2>
           <p>
@@ -194,7 +199,9 @@ export function CompanyHome() {
             {site.legalName}
           </address>
         </div>
-        <Inquiry />
+        <div className="rise" style={{ ["--i" as string]: 1 }}>
+          <Inquiry />
+        </div>
       </section>
     </div>
   );

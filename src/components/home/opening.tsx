@@ -2,7 +2,6 @@
 
 import { useRef, type ComponentType, type PointerEvent } from "react";
 import { Atom, Cloud, Feather, Globe, Hexagon, Smartphone, Sparkles, Triangle } from "lucide-react";
-import { site } from "@/config/site";
 
 type MarkIcon = ComponentType<{ size?: number; strokeWidth?: number }>;
 
@@ -77,46 +76,20 @@ export function Opening() {
 
   return (
     <section className="opening" id="top">
+      <div className="opening-frame">
       <div className="opening-copy">
-        <p className="opening-kicker">
-          <span>01</span>
-          {site.brand}
-        </p>
         <h1>
           <span>
-            <i>The system,</i>
+            <i>We build websites, apps, and AI tools.</i>
           </span>
           <span>
-            <i>drawn true.</i>
+            <i>You see the plan first.</i>
           </span>
         </h1>
         <p>
-          Web platforms, mobile apps, cloud systems, and AI tools. You see the plan
-          before a line of code is written.
+          One studio, from a written plan to the release. You know what is included
+          before we build.
         </p>
-        <ul className="opening-trust">
-          <li>
-            <span className="opening-mark" />
-            <p>
-              <strong>You own what we ship.</strong>
-              Code, hosting, and notes leave with you.
-            </p>
-          </li>
-          <li>
-            <span className="opening-mark" />
-            <p>
-              <strong>The scope is on paper first.</strong>
-              What is in, what waits, and what done looks like.
-            </p>
-          </li>
-          <li>
-            <span className="opening-mark" />
-            <p>
-              <strong>The same people stay on it.</strong>
-              Design and engineering, from the brief to the release.
-            </p>
-          </li>
-        </ul>
         <div className="opening-actions">
           <a href="#contact" className="agency-primary">
             Start a project
@@ -125,13 +98,20 @@ export function Opening() {
             See the work
           </a>
         </div>
-        <p className="opening-reach">
-          <span>Talk to us directly</span>
-          <span className="opening-lines">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={`tel:${site.phoneHref}`}>{site.phoneDisplay}</a>
-          </span>
-        </p>
+        <ul className="opening-trust">
+          <li>
+            <strong>You own the code</strong>
+            <span>Hosting and notes included.</span>
+          </li>
+          <li>
+            <strong>Scope on paper</strong>
+            <span>Agreed before we build.</span>
+          </li>
+          <li>
+            <strong>One team</strong>
+            <span>From the brief to release.</span>
+          </li>
+        </ul>
       </div>
 
       <div
@@ -195,6 +175,7 @@ export function Opening() {
           </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
