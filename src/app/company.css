@@ -2110,3 +2110,71 @@ html.motion .reveal:not(.is-in) .rise {
   .site-bar.is-clear .site-drawer a { color: #f3efe6; }
 }
 
+.svc-row {
+  overflow: clip;
+}
+
+.company-home .inquiry-form input,
+.company-home .inquiry-form textarea,
+.company-home .inquiry-form select {
+  font-size: 16px;
+}
+
+.foot-contact a,
+.studio-contact a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .company-home .faq-section {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-bar.is-menu {
+    bottom: 0;
+    overflow: auto;
+    background: #0c0d10;
+    backdrop-filter: none;
+  }
+
+  .site-bar.is-menu .site-drawer {
+    align-content: start;
+    background: #0c0d10;
+  }
+}
+
+@media (max-width: 720px) {
+  .agency-filters {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    gap: 8px;
+  }
+
+  .agency-filters button {
+    border: 1px solid rgb(243 239 230 / 0.16);
+    border-radius: 999px;
+    background: #14161c;
+  }
+
+  .opening-actions {
+    display: grid;
+  }
+
+  .opening-actions a {
+    justify-content: center;
+  }
+
+  .site-menu {
+    width: 44px;
+    height: 44px;
+  }
+}
+

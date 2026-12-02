@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 const links = [
   { href: "#services", label: "Services" },
@@ -20,18 +20,17 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const onScroll = () => {
-      const hero = document.getElementById("top");
-      if (!hero) {
-        setClear(false);
-        return;
-      }
-      setClear(window.scrollY < hero.offsetHeight - 80);
+      setClear(window.scrollY < 24);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const timer = window.setTimeout(onScroll, 60);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
