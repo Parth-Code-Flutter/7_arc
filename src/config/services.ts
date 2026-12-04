@@ -1,0 +1,11 @@
+import { Blocks, BrainCircuit, Cloud, PanelsTopLeft, Smartphone, Workflow, Users } from "lucide-react";
+
+export const services = [
+  { id: "web", summary: "Customer portals, SaaS and commerce platforms.", group: "Product engineering", name: "Full-stack development", Icon: Blocks, text: "Customer portals, SaaS platforms, and commerce systems with a React frontend and a Node.js backend.", stack: "React · Next.js · Node.js" },
+  { id: "mobile", summary: "Cross-platform apps for iOS and Android.", group: "Product engineering", name: "Mobile / Flutter", Icon: Smartphone, text: "iOS and Android apps that share a codebase, with offline workflows, notifications, and store releases.", stack: "Flutter · Dart · Mobile APIs" },
+  { id: "ai", summary: "Knowledge search and workflow automation.", group: "Systems & intelligence", name: "AI / ML", Icon: BrainCircuit, text: "Search your internal knowledge, automate document handling, or bring a task-specific assistant into your product.", stack: "Python · Retrieval · LLMs" },
+  { id: "cloud", summary: "APIs, infrastructure and deployment.", group: "Systems & intelligence", name: "Cloud & backend", Icon: Cloud, text: "APIs, data pipelines, deployment workflows, and monitoring that keep your product running.", stack: "Databases · CI/CD · Infrastructure" },
+  { id: "design", summary: "User journeys, prototypes and design systems.", group: "Product engineering", name: "UI/UX & product design", Icon: PanelsTopLeft, text: "Test a workflow with an interactive prototype and give your engineers a consistent set of interface components.", stack: "Research · Prototypes · Design systems" },
+  { id: "integrations", summary: "Connect your CRM, ERP and internal tools.", group: "Systems & intelligence", name: "Business integrations", Icon: Workflow, text: "Connect CRM, SharePoint, NetSuite, and internal tools so teams can move orders and approvals through one workflow.", stack: "APIs · Automation · Business systems" },
+  { id: "team", summary: "Designers and engineers for your roadmap.", group: "Delivery partnership", name: "Dedicated team", Icon: Users, text: "Add design and engineering capacity to an existing roadmap, working in your repositories and release cycle.", stack: "Design · Engineering · Delivery" },
+];

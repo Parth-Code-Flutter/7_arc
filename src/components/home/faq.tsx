@@ -33,7 +33,7 @@ export function Faq() {
         </h2>
         <p>
           Five short answers. If yours is different,{" "}
-          <a href="#contact">tell us about the project.</a>
+          <a href="/contact">tell us about the project.</a>
         </p>
       </div>
       <ul className="faq-list">

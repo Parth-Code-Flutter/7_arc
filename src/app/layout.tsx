@@ -1,42 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
-import { site } from "@/config/site";
-import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-manrope",
-});
-import "./typography.css";
-import "./showcase.css";
-import "./entry.css";
-import "./technologies.css";
-import "./approach.css";
-import "./universe.css";
-import "./complete.css";
-import "./refinement.css";
-import "./company.css";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import "./theme.css";
+import "./studio-site.css";
 
 export const metadata: Metadata = {
-  title: `${site.brand} — IT laboratory`,
-  description: `${site.brand} designs and engineers products, platforms, and the systems that keep them running.`,
+  title: { default: "7ARC Labs — Product design & software engineering", template: "%s — 7ARC Labs" },
+  description: "An independent software studio in Bhilwara building web platforms, Flutter apps, and applied AI systems.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${manrope.variable} h-full antialiased`} suppressHydrationWarning>
-      <body className="min-h-full" suppressHydrationWarning>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <a className="skip" href="#content">Skip to content</a>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

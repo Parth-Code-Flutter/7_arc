@@ -29,3 +29,37 @@
   --metal-mid: #df763f;
   --metal-dark: #7a351d;
 }
+
+:root {
+  --paper: #f5f7f8;
+  --card: #ffffff;
+  --charcoal: #17242c;
+  --night: #15222b;
+  --copy: #4b5c67;
+  --on-dark: #f8f6ef;
+  --soft-light: #c1cdd4;
+  --ember: #ff793f;
+  --deep-ember: #a33b17;
+  --rule: #d6dfe3;
+  --dark-rule: #384b56;
+  --plate: #deded1;
+  --plate-dark: #303839;
+  --plate-peach: #eacbb6;
+  --plate-blue: #ccdcdf;
+  --plate-lilac: #ddd8e6;
+  --plate-green: #d6dfc9;
+  --shadow-ink: rgb(21 26 24 / .2);
+}
+
+:root {
+  --hero-shade: #172a34;
+  --panel-tint: #eaf0f3;
+  --brand-wash: #edf2f5;
+}
+
+:root {
+  --nav-panel: #203440;
+  --nav-hover: #314957;
+  --nav-icon: #b6d3df;
+  --feature-surface: #e1eaee;
+}

@@ -10,8 +10,8 @@ export function ProcessTrack({ steps }: { steps: readonly (readonly string[])[] 
     const node = section.current;
     if (!node) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setProgress(1);
-      return;
+      const frame = requestAnimationFrame(() => setProgress(1));
+      return () => cancelAnimationFrame(frame);
     }
 
     let frame = 0;
