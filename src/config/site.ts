@@ -69,11 +69,56 @@ export const engagements = [
 ] as const;
 
 export const stacks = {
-  Frontend: ["React", "Next.js", "TypeScript", "JavaScript", "HTML & CSS"],
-  Backend: ["Node.js", "REST APIs", "Python", "Authentication", "Integrations"],
-  Mobile: ["Flutter", "Dart", "iOS", "Android", "Cross-platform"],
-  "AI / ML": ["Machine learning", "LLMs", "AI assistants", "Automation", "Intelligent search"],
-  "Cloud & data": ["Cloud deployment", "Databases", "CI/CD", "Monitoring", "Data pipelines"],
+  Frontend: {
+    blurb: "Fast, accessible interfaces that work on every screen size.",
+    items: [
+      ["React", "Component-based UI"],
+      ["Next.js", "SEO-ready web apps"],
+      ["TypeScript", "Type-safe code"],
+      ["JavaScript", "Interactive features"],
+      ["HTML & CSS", "Responsive layouts"],
+    ],
+  },
+  Backend: {
+    blurb: "Secure, scalable services and APIs behind your product.",
+    items: [
+      ["Node.js", "Server applications"],
+      ["REST APIs", "Clean integrations"],
+      ["Python", "Data & AI services"],
+      ["Authentication", "Login & permissions"],
+      ["Integrations", "Third-party systems"],
+    ],
+  },
+  Mobile: {
+    blurb: "One codebase, native-feeling apps on iOS and Android.",
+    items: [
+      ["Flutter", "Cross-platform UI"],
+      ["Dart", "Fast, typed language"],
+      ["iOS", "App Store releases"],
+      ["Android", "Play Store releases"],
+      ["Cross-platform", "Shared code & design"],
+    ],
+  },
+  "AI / ML": {
+    blurb: "Practical AI that saves time inside real workflows.",
+    items: [
+      ["Machine learning", "Predictions & insights"],
+      ["LLMs", "Language understanding"],
+      ["AI assistants", "Chat & support bots"],
+      ["Automation", "Hands-free workflows"],
+      ["Intelligent search", "Search your own data"],
+    ],
+  },
+  "Cloud & data": {
+    blurb: "Infrastructure that keeps your product fast and online.",
+    items: [
+      ["Cloud deployment", "AWS & managed hosting"],
+      ["Databases", "SQL & NoSQL storage"],
+      ["CI/CD", "Automated releases"],
+      ["Monitoring", "Uptime & alerts"],
+      ["Data pipelines", "Reliable data flow"],
+    ],
+  },
 } as const;
 
 export const marquee = ["React", "Next.js", "TypeScript", "Node.js", "Flutter", "Dart", "Python", "LLMs", "Databases", "CI/CD", "Cloud", "Monitoring"] as const;
