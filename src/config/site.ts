@@ -9,86 +9,79 @@ export const site = {
   region: "Rajasthan",
 } as const;
 
-export const practices = [
-  {
-    index: "Build",
-    title: "Digital products",
-    line: "Fast, thoughtful web and mobile products—from first prototype to production release.",
-  },
-  {
-    index: "Scale",
-    title: "Platforms & cloud",
-    line: "Reliable platforms, APIs, infrastructure, and deployment systems designed for growth.",
-  },
-  {
-    index: "Evolve",
-    title: "Applied AI",
-    line: "Useful AI inside real workflows—automation, copilots, search, and intelligent operations.",
-  },
-  {
-    index: "Design",
-    title: "Experience design",
-    line: "Clear interfaces and design systems that make complex products feel natural.",
-  },
-  {
-    index: "Connect",
-    title: "Business systems",
-    line: "Portals, dashboards, and integrations that remove friction from everyday operations.",
-  },
-  {
-    index: "Partner",
-    title: "Dedicated teams",
-    line: "A senior product team that joins your roadmap and stays accountable through launch.",
-  },
-] as const;
-
-export const lanes = [
-  {
-    index: "New venture",
-    title: "Turn an idea into traction",
-    line: "Validate the opportunity, shape the first release, and put a credible product in users’ hands.",
-  },
-  {
-    index: "Growing business",
-    title: "Replace operational drag",
-    line: "Connect scattered tools and manual processes into software your team can rely on.",
-  },
-  {
-    index: "Product team",
-    title: "Ship the roadmap faster",
-    line: "Add experienced product, design, and engineering capacity without slowing your team down.",
-  },
-] as const;
-
 export const method = [
   {
-    index: "Discover",
+    index: "01",
+    name: "Discover",
     title: "Find the signal",
-    line: "The constraint, the user, and what done looks like. We write that down before we draw.",
+    line: "We pin down the constraint, the user, and what done looks like, and write it down before anything is drawn.",
+    output: "Scope, timeline & fixed quote",
   },
   {
-    index: "Shape",
-    title: "Design the system",
-    line: "Architecture and interface in one picture a founder and an engineer can both read.",
+    index: "02",
+    name: "Design",
+    title: "Shape the system",
+    line: "Architecture and interface in one picture that a founder and an engineer can both read and sign off.",
+    output: "Clickable prototype & architecture",
   },
   {
-    index: "Build",
-    title: "Make it real",
-    line: "The product, in the open. You see it working while it is still being made.",
+    index: "03",
+    name: "Build",
+    title: "Ship in the open",
+    line: "Short sprints with a working build you can try every week, so feedback lands while it is still cheap.",
+    output: "Weekly demos & staging builds",
   },
   {
-    index: "Launch",
-    title: "Release and learn",
-    line: "Documented, deployed, and yours. We stay for the first weeks it is live.",
+    index: "04",
+    name: "Launch",
+    title: "Release and support",
+    line: "Documented, deployed, and fully yours. We stay through the first weeks it is live and beyond, if you want.",
+    output: "Production release & handover",
   },
 ] as const;
 
-export const ticker = [
-  "Product engineering",
-  "Web platforms",
-  "Mobile",
-  "Cloud",
-  "Applied AI",
-  "Interface",
-  "Dedicated teams",
+export const reasons = [
+  { title: "One team, end to end", line: "Strategy, design, engineering, and DevOps under one roof. No hand-offs between agencies." },
+  { title: "You own everything", line: "Source code, designs, and infrastructure accounts are yours from day one, not just at launch." },
+  { title: "Price before you commit", line: "A written scope and a fixed quote before work starts, so the budget never surprises you." },
+  { title: "Working software, weekly", line: "Every week you get a build you can click through, not a status report." },
+] as const;
+
+export const engagements = [
+  {
+    title: "Launch a new product",
+    detail: "Define the first release, test the core journey with a prototype, and ship a production-ready MVP.",
+    service: "Full-stack development",
+    tag: "Startups & new ventures",
+  },
+  {
+    title: "Modernise an existing system",
+    detail: "Audit the code and integrations, map the dependencies, and replace the parts that slow your team down.",
+    service: "Business integrations",
+    tag: "Growing businesses",
+  },
+  {
+    title: "Extend your engineering team",
+    detail: "Add designers and engineers who work inside your backlog, repositories, and release process.",
+    service: "Dedicated team",
+    tag: "Product teams",
+  },
+] as const;
+
+export const stacks = {
+  Frontend: ["React", "Next.js", "TypeScript", "JavaScript", "HTML & CSS"],
+  Backend: ["Node.js", "REST APIs", "Python", "Authentication", "Integrations"],
+  Mobile: ["Flutter", "Dart", "iOS", "Android", "Cross-platform"],
+  "AI / ML": ["Machine learning", "LLMs", "AI assistants", "Automation", "Intelligent search"],
+  "Cloud & data": ["Cloud deployment", "Databases", "CI/CD", "Monitoring", "Data pipelines"],
+} as const;
+
+export const marquee = ["React", "Next.js", "TypeScript", "Node.js", "Flutter", "Dart", "Python", "LLMs", "Databases", "CI/CD", "Cloud", "Monitoring"] as const;
+
+export const faqs = [
+  ["Can you build the whole product?", "Yes. We plan it, design it, build it, and prepare the launch. You see exactly what is included before we start."],
+  ["Can you work on something we already have?", "Yes. We can audit the code you have, join your existing team, or take over one part of the work."],
+  ["What technologies do you use?", "React and Next.js for web, Flutter for mobile, Node.js and Python on the backend, and modern cloud tooling. We pick the stack after we understand the job."],
+  ["How much does it cost, and how long does it take?", "It depends on scope. Share your goal and we send a written scope, timeline, and fixed price before you decide."],
+  ["Will you support the product after launch?", "Yes, if you want us to. We offer maintenance, monitoring, and feature development, or a clean handover to your team."],
 ] as const;

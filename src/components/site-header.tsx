@@ -3,70 +3,72 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { nav } from "@/config/nav";
+import { Logo } from "./logo";
+import { nav, contactPath } from "@/config/nav";
 import { services } from "@/config/services";
-
-const menuLinks = [...nav.filter(link => link.href !== "/"), { href: "/studio#delivery", label: "How we work" }];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const disclosure = useRef<HTMLDivElement>(null);
+  const [mega, setMega] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const megaRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-  function close() {
-    setExpanded(false);
-    setOpen(false);
-  }
+  function close() { setOpen(false); setMega(false); }
 
   useEffect(() => {
-    if (!expanded) return;
-    function dismiss(event: PointerEvent) {
-      if (!disclosure.current?.contains(event.target as Node)) setExpanded(false);
-    }
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!mega) return;
+    const dismiss = (event: PointerEvent) => { if (!megaRef.current?.contains(event.target as Node)) setMega(false); };
     document.addEventListener("pointerdown", dismiss);
     return () => document.removeEventListener("pointerdown", dismiss);
-  }, [expanded]);
+  }, [mega]);
 
-  return <header className="company-header" onKeyDown={event => {
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  const desktopHover = () => window.matchMedia("(hover: hover) and (min-width: 861px)").matches;
+
+  return <header className="nav" data-scrolled={scrolled} data-open={open} onKeyDown={event => {
     if (event.key !== "Escape") return;
-    if (expanded) {
-      setExpanded(false);
-      trigger.current?.focus();
-    } else if (open) {
-      close();
-      toggle.current?.focus();
-    }
+    if (mega) setMega(false); else if (open) { close(); toggleRef.current?.focus(); }
   }}>
-    <div className="wrap company-bar">
-      <Link className="wordmark" href="/" aria-label="7ARC Labs home" onClick={close}><i aria-hidden="true">7</i>7ARC<span>Labs</span></Link>
-      <button ref={toggle} className="nav-toggle" aria-controls="company-menu" aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>{open ? <X size={19}/> : <Menu size={19}/>} Menu</button>
-      <nav id="company-menu" data-open={open} aria-label="Primary navigation">
-        {menuLinks.map(link => link.href === "/services" ?
-          <div key={link.href} ref={disclosure} className="service-disclosure"
-            onPointerEnter={event => { if (event.pointerType === "mouse" && window.matchMedia("(min-width:761px)").matches) setExpanded(true); }}
-            onPointerLeave={event => { if (event.pointerType === "mouse" && !disclosure.current?.contains(document.activeElement)) setExpanded(false); }}
-            onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false); }}>
-            <button ref={trigger} className="services-trigger" aria-expanded={expanded} aria-controls="services-list"
-              onClick={event => {
-                if (event.detail && window.matchMedia("(hover:hover) and (min-width:761px)").matches) setExpanded(true);
-                else setExpanded(value => !value);
-              }}>Services <ChevronDown size={15}/></button>
-            <div id="services-list" className="services-flyout" hidden={!expanded}>
-              <div className="service-options">{services.map(({id, name, Icon, summary}) =>
-                <Link key={id} href={`/services#${id}`} onClick={close}>
-                  <Icon size={20} aria-hidden="true"/>
-                  <span><strong>{name}</strong><small>{summary}</small></span>
-                </Link>
-              )}</div>
-              <Link className="catalog-link" href="/services" onClick={close}>View all services <ArrowRight size={15}/></Link>
+    <div className="container nav-bar">
+      <Logo onClick={close}/>
+      <nav className="nav-links" id="site-menu" aria-label="Primary">
+        {nav.map(link => link.href === "/services" ?
+          <div key={link.href} className="mega-wrap" ref={megaRef}
+            onPointerEnter={e => { if (e.pointerType === "mouse" && desktopHover()) setMega(true); }}
+            onPointerLeave={e => { if (e.pointerType === "mouse" && desktopHover()) setMega(false); }}
+            onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMega(false); }}>
+            <button type="button" className="nav-trigger" aria-expanded={mega} aria-controls="services-menu" onClick={() => setMega(v => !v)}>
+              Services <ChevronDown size={16}/>
+            </button>
+            <div id="services-menu" className="mega" hidden={!mega}>
+              {services.map(({ id, name, summary, Icon }) => <Link key={id} href={`/services#${id}`} onClick={close}>
+                <span className="mega-icon"><Icon size={19}/></span><span><strong>{name}</strong><small>{summary}</small></span>
+              </Link>)}
+              <Link className="mega-all" href="/services" onClick={close}>Explore all services <ArrowRight size={16}/></Link>
             </div>
           </div> :
-          <Link key={link.href} onClick={close} href={link.href} aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}
-        <Link href="/contact" onClick={close} className="button" aria-current={pathname === "/contact" ? "page" : undefined}>Contact us <ArrowRight size={15}/></Link>
+          <Link key={link.href} href={link.href} onClick={close} aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}
+        <Link href={contactPath} onClick={close} className="btn btn-primary btn-mobile">Start a project <ArrowRight size={16}/></Link>
       </nav>
+      <div className="nav-cta">
+        <Link href={contactPath} className="btn btn-primary btn-sm">Start a project <ArrowRight size={16}/></Link>
+        <button ref={toggleRef} type="button" className="nav-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-controls="site-menu" aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>
+          {open ? <X size={20}/> : <Menu size={20}/>}
+        </button>
+      </div>
     </div>
   </header>;
 }

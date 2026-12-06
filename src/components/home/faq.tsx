@@ -1,49 +1,21 @@
-const questions = [
-  [
-    "Can you build the whole product?",
-    "Yes. We plan it, design it, build it, and prepare the launch. You see what is included before we start.",
-  ],
-  [
-    "Can you work on something we already have?",
-    "Yes. We can read the code you have, join your team, or take one part of the work.",
-  ],
-  [
-    "What do you build with?",
-    "Websites, mobile apps, cloud systems, and AI tools. We choose the tools after we understand the job.",
-  ],
-  [
-    "How much does it cost, and how long does it take?",
-    "It depends on what is included. Tell us the goal and we write the scope and a price before you decide.",
-  ],
-  [
-    "Will you stay after it is live?",
-    "Yes, if you want us to. We can fix problems, build the next feature, or hand it to your team.",
-  ],
-];
+import Link from "next/link";
+import { ArrowRight, Plus } from "lucide-react";
+import { faqs } from "@/config/site";
 
 export function Faq() {
-  return (
-    <section className="faq-section reveal" id="faq">
-      <div className="rise">
-        <p className="eyebrow">Before you start</p>
-        <h2>
-          What people
-          <br />
-          ask us.
-        </h2>
-        <p>
-          Five short answers. If yours is different,{" "}
-          <a href="/contact">tell us about the project.</a>
-        </p>
+  return <section className="section" id="faq">
+    <div className="container faq-grid">
+      <div className="faq-intro">
+        <span className="eyebrow reveal">FAQ</span>
+        <h2 className="h2 reveal">Questions, <span className="gradient-text">answered.</span></h2>
+        <p className="lead reveal">Can’t find what you’re looking for? Tell us about your project.</p>
+        <Link href="/contact" className="text-link reveal">Ask us directly <ArrowRight size={17}/></Link>
       </div>
-      <ul className="faq-list">
-        {questions.map(([question, answer], index) => (
-          <li key={question} className="rise" style={{ ["--i" as string]: index }}>
-            <h3>{question}</h3>
-            <p>{answer}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+      <div className="faq-list">
+        {faqs.map(([q, a], i) => <details key={q} className="faq-item reveal" style={{ ["--d" as string]: i }} open={i === 0 || undefined}>
+          <summary>{q}<Plus size={20}/></summary><p>{a}</p>
+        </details>)}
+      </div>
+    </div>
+  </section>;
 }
