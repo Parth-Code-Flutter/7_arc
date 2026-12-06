@@ -18,7 +18,7 @@ export default function StudioPage() {
     </PageHero>
     <section className="section" style={{ paddingTop: 0 }}>
       <div className="container about-grid">
-        <figure className="about-photo reveal"><Image src="/editorial/workshop.webp" fill sizes="(max-width: 860px) 100vw, 50vw" alt="The 7ARC team working together at laptops"/>
+        <figure className="about-photo reveal"><Image src="/editorial/workshop.webp" fill sizes="(max-width: 860px) 100vw, 50vw" alt="A software team collaborating on code at laptops"/>
           <figcaption><MapPin size={18}/> {site.city}, {site.region}</figcaption></figure>
         <div className="card about-copy reveal" style={{ ["--d" as string]: 1 }}>
           <span className="eyebrow">Our story</span>
